@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Voting Results</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Voting Results</h1>
+    <h2>Team A vs Team B</h2>
+
+    <div class="results-board">
+        <div class="team-result" id="teamA-result">
+            <div class="team-name">Team A</div>
+            <div class="score big-score">0</div>
+        </div>
+
+        <div class="vs-result">VS</div>
+
+        <div class="team-result" id="teamB-result">
+            <div class="team-name">Team B</div>
+            <div class="score big-score">0</div>
+        </div>
+    </div>
+
+    <div class="stats">
+        <p>Total votes cast: <strong id="total-votes">0</strong></p>
+        <p>Average score: <strong id="avgA">0</strong> – <strong id="avgB">0</strong></p>
+    </div>
+
+    <div class="actions">
+        <button class="btn btn-refresh" onclick="loadResults()">Refresh Results</button>
+        <a href="index.html" class="btn btn-back">← Vote Again</a>
+        <button class="btn btn-danger" onclick="resetVotes()">Reset All Votes (Admin)</button>
+    </div>
+</div>
+
+<script>
+    function loadResults() {
+        const votes = JSON.parse(localStorage.getItem('matchVotes')) || {
+            teamA: 0,
+            teamB: 0,
+            totalVotes: 0
+        };
+
+        document.getElementById('teamA-result').querySelector('.score').textContent = votes.teamA;
+        document.getElementById('teamB-result').querySelector('.score').textContent = votes.teamB;
+        document.getElementById('total-votes').textContent = votes.totalVotes;
+
+        const avgA = votes.totalVotes === 0 ? 0 : (votes.teamA / votes.totalVotes).toFixed(1);
+        const avgB = votes.totalVotes === 0 ? 0 : (votes.teamB / votes.totalVotes).toFixed(1);
+
+        document.getElementById('avgA').textContent = avgA;
+        document.getElementById('avgB').textContent = avgB;
+    }
+
+    function resetVotes() {
+        if (confirm("Are you sure you want to RESET all votes?")) {
+            localStorage.removeItem('matchVotes');
+            loadResults();
+            alert("All votes have been reset!");
+        }
+    }
+
+    // Load results when page opens
+    window.onload = loadResults;
+</script>
+
+</body>
+</html>
