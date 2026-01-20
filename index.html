@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Score Voting Poll</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Match Score Voting</h1>
+    <h2>Team A vs Team B</h2>
+
+    <form id="voteForm">
+        <div class="score-input-group">
+            <div class="team">
+                <label for="teamA">Team A</label>
+                <input type="number" id="teamA" min="0" max="999" value="0" required>
+            </div>
+
+            <div class="vs">VS</div>
+
+            <div class="team">
+                <label for="teamB">Team B</label>
+                <input type="number" id="teamB" min="0" max="999" value="0" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-submit">Submit Vote</button>
+        <a href="results.html" class="btn btn-results" target="_blank">See Current Results →</a>
+    </form>
+
+    <p class="note">Votes are saved in your browser only (localStorage)</p>
+</div>
+
+<script>
+    document.getElementById('voteForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const scoreA = parseInt(document.getElementById('teamA').value) || 0;
+        const scoreB = parseInt(document.getElementById('teamB').value) || 0;
+
+        // Get previous votes or initialize
+        let votes = JSON.parse(localStorage.getItem('matchVotes')) || {
+            teamA: 0,
+            teamB: 0,
+            totalVotes: 0
+        };
+
+        // Add current vote
+        votes.teamA += scoreA;
+        votes.teamB += scoreB;
+        votes.totalVotes += 1;
+
+        // Save back to localStorage
+        localStorage.setItem('matchVotes', JSON.stringify(votes));
+
+        alert(`Thank you! Your vote (${scoreA} - ${scoreB}) has been recorded!`);
+
+        // Optional: reset form
+        document.getElementById('teamA').value = "0";
+        document.getElementById('teamB').value = "0";
+    });
+</script>
+
+</body>
+</html>
